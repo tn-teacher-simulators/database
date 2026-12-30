@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தரவுத்தள வகைகள் — Interactive Simulation</title>
+<style>
+:root{--ink:#17243a;--muted:#61718a;--blue:#2457d6;--pale:#edf3ff;--line:#dce4ef;--bg:#f5f7fb;--green:#147d55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Tamil","Latha",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#14284f,#2457d6);color:white;padding:26px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}header p{margin:0;color:#e0eaff}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.intro,.panel,.quiz{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 5px 18px #20365c0a}
+h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.action{border:1px solid #cbd6e7;background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.active,.action.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover{filter:brightness(.96)}button:focus,input:focus{outline:3px solid #9bb8ff;outline-offset:2px}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:15px}.explain{background:var(--pale);border-radius:12px;padding:15px}.explain h3{margin:0 0 8px}.tag{display:inline-block;background:#dce8ff;color:#1744a5;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px 3px 3px 0}
+.demo{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.demo h3{margin:0 0 8px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.toolbar input{min-width:0;flex:1;border:1px solid #cbd6e7;border-radius:9px;padding:9px;font:inherit}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border:1px solid var(--line);text-align:left}th{background:#eef3fb}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111d32;color:#dce9ff;border-radius:10px;padding:12px;font-size:13px;min-height:90px}
+.output{background:#f4f7fb;border:1px dashed #bdcbe0;border-radius:10px;padding:10px;min-height:52px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.record{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcff}
+.record b{display:block}.record small{color:var(--muted)}
+.graph{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:15px}.node{border:2px solid #7897d7;background:#edf3ff;border-radius:12px;padding:12px;text-align:center;min-width:90px}.arrow{font-size:22px;color:var(--blue)}
+.quiz button{display:block;width:100%;text-align:left;margin:7px 0}.feedback{font-weight:bold;margin-top:10px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}main{margin-top:12px}.intro,.panel,.quiz{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>தரவுத்தள வகைகள்</h1><p>Database Types — கற்றல் மற்றும் செயல்முறை சிம்முலேஷன்</p></header>
+<main>
+<section class="intro">
+<h2>தரவுத்தளம் என்றால் என்ன?</h2>
+ஒரு அமைப்பில் உள்ள தகவல்களை ஒழுங்காகச் சேமித்து, தேடி, மாற்றி, தேவையானபோது மீட்டெடுக்க உதவும் முறை <b>தரவுத்தளம் (Database)</b> எனப்படும்.
+<div class="tabs" id="tabs">
+<button class="active" data-type="rel">1. தொடர்புடைய (Relational)</button>
+<button data-type="hier">2. படிநிலை (Hierarchical)</button>
+<button data-type="net">3. வலைப்பின்னல் (Network)</button>
+<button data-type="doc">4. ஆவண (Document)</button>
+<button data-type="key">5. Key–Value</button>
+<button data-type="graph">6. வரைபட (Graph)</button>
+</div>
+</section>
+<section class="panel">
+<div class="layout">
+<div class="explain" id="explain"></div>
+<div class="demo" id="demo"></div>
+</div>
+</section>
+<section class="panel">
+<h2>விரைவான ஒப்பீடு</h2>
+<table><thead><tr><th>வகை</th><th>தரவு அமைப்பு</th><th>பொதுவான பயன்பாடு</th><th>உதாரணம்</th></tr></thead>
+<tbody>
+<tr><td>Relational</td><td>அட்டவணை, வரிசை, நெடுவரிசை</td><td>பள்ளி மாணவர் விவரம், வங்கி</td><td>MySQL, PostgreSQL</td></tr>
+<tr><td>Hierarchical</td><td>மரம் போன்ற Parent–Child</td><td>கோப்பு அமைப்பு, பழைய நிறுவன அமைப்புகள்</td><td>IBM IMS</td></tr>
+<tr><td>Network</td><td>பல-பல இணைப்புகள்</td><td>சிக்கலான தொடர்புகள்</td><td>IDS</td></tr>
+<tr><td>Document</td><td>JSON போன்ற ஆவணங்கள்</td><td>வலை/மொபைல் பயன்பாடுகள்</td><td>MongoDB</td></tr>
+<tr><td>Key–Value</td><td>Key உடன் Value</td><td>Cache, session, விரைவு தேடல்</td><td>Redis</td></tr>
+<tr><td>Graph</td><td>Node மற்றும் Edge</td><td>சமூக வலை, பரிந்துரை அமைப்பு</td><td>Neo4j</td></tr>
+</tbody></table>
+</section>
+<section class="quiz">
+<h2>சிறு வினாடி வினா</h2>
+<p id="question"></p><div id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="action primary" id="next">அடுத்த வினா</button>
+</section>
+<div class="footer">கணினி அறிவியல் — வகுப்பறை கற்றலுக்கான மாதிரி சிம்முலேஷன்</div>
+</main>
+<script>
+const info={
+rel:{title:"தொடர்புடைய தரவுத்தளம் (Relational)",desc:"தரவு அட்டவணைகளில் சேமிக்கப்படும். ஒவ்வொரு வரியும் ஒரு பதிவு; ஒவ்வொரு நெடுவரிசையும் ஒரு பண்பைக் குறிக்கும். Primary Key மூலம் பதிவைத் தனித்துவமாக அடையாளம் காணலாம்.",tags:["Rows & Columns","Primary Key","SQL"],use:"மாணவர் மதிப்பெண், வங்கி கணக்கு, நூலகப் பதிவு",demo:"ஒரு பள்ளி மாணவர் அட்டவணையில் புதிய மாணவரைச் சேர்த்து, பெயரால் தேடிப் பாருங்கள்."},
+hier:{title:"படிநிலை தரவுத்தளம் (Hierarchical)",desc:"தரவு மரம் போன்ற அமைப்பில் இருக்கும். ஒரு Parent-க்கு பல Child இருக்கலாம்; பொதுவாக ஒவ்வொரு Child-க்கும் ஒரே Parent இருக்கும்.",tags:["Tree","Parent","Child"],use:"நிறுவனத் துறை அமைப்பு, கோப்புறை அமைப்பு",demo:"பள்ளி → வகுப்பு → மாணவர் என்ற அடுக்கை விரித்து பாருங்கள்."},
+net:{title:"வலைப்பின்னல் தரவுத்தளம் (Network)",desc:"ஒரு பதிவு பல பதிவுகளுடன் இணைக்கப்படலாம். பல-பல (Many-to-Many) தொடர்புகளை கையாள உதவும்.",tags:["Many-to-Many","Links","Records"],use:"மாணவர்–பாடம் பதிவு, போக்குவரத்து/தொடர்பு அமைப்புகள்",demo:"ஒரு மாணவர் பல பாடங்களையும், ஒரு பாடத்தைப் பல மாணவர்களும் தேர்வு செய்திருப்பதைப் பாருங்கள்."},
+doc:{title:"ஆவண தரவுத்தளம் (Document)",desc:"தகவல்கள் தனித்தனி ஆவணங்களாக, பெரும்பாலும் JSON போன்ற வடிவில் சேமிக்கப்படும். ஒவ்வொரு ஆவணத்திலும் புலங்கள் மாறுபடலாம்.",tags:["JSON","Flexible Schema","Document"],use:"வலைத்தளப் பயனர் சுயவிவரம், பொருள் பட்டியல்",demo:"JSON ஆவணத்தை மாற்றி, திரையில் அதன் புதிய மதிப்பைக் காணுங்கள்."},
+key:{title:"Key–Value தரவுத்தளம்",desc:"ஒவ்வொரு மதிப்பும் (Value) தனித்துவமான Key மூலம் பெறப்படுகிறது. Key தெரிந்தால் அதற்குரிய Value-ஐ விரைவாக எடுக்கலாம்.",tags:["Key","Value","Fast Lookup"],use:"Cache, உள்நுழைவு Session, அமைப்புகள்",demo:"ஒரு Key-க்கு Value சேமித்து, Key மூலம் மீட்டெடுக்கவும்."},
+graph:{title:"வரைபட தரவுத்தளம் (Graph)",desc:"தனிநபர்/பொருள் போன்றவை Node ஆகவும், அவற்றுக்கிடையிலான தொடர்புகள் Edge ஆகவும் காட்டப்படும்.",tags:["Nodes","Edges","Relationships"],use:"சமூக வலைத்தளம், நண்பர் பரிந்துரை, வழித்தடங்கள்",demo:"நபர்களுக்கிடையிலான நட்பு இணைப்பைத் தேர்ந்தெடுத்து பாதையைப் பாருங்கள்."}
+};
+let current="rel";
+const $=s=>document.querySelector(s);
+function render(){
+document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.type===current));
+let d=info[current];
+$("#explain").innerHTML=`<h3>${d.title}</h3><p>${d.desc}</p><div>${d.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p><b>பயன்பாடு:</b> ${d.use}</p><p class="muted">${d.demo}</p>`;
+let html="";
+if(current==="rel") html=`<h3>மாணவர் அட்டவணை</h3><div class="toolbar"><input id="studentName" placeholder="மாணவர் பெயர்"><input id="studentClass" placeholder="வகுப்பு" style="max-width:100px"><button class="action primary" id="addStudent">சேர்</button></div><div id="relTable"></div><div class="toolbar"><input id="searchStudent" placeholder="பெயரைத் தேடுக"><button class="action" id="findStudent">தேடு</button></div><div class="output" id="relResult">தேடல் முடிவு இங்கே தோன்றும்.</div>`;
+if(current==="hier") html=`<h3>மர அமைப்பு — விரித்து/மூடிப் பாருங்கள்</h3><p class="muted">ஒவ்வொரு நிலையும் அடுத்த நிலையின் Parent ஆகும்.</p><div id="tree"><details open><summary><b>பள்ளி</b> (Root)</summary><details open><summary>11ஆம் வகுப்பு</summary><ul><li>அனு</li><li>மலர்</li></ul></details><details><summary>12ஆம் வகுப்பு</summary><ul><li>கவி</li><li>நிலா</li></ul></details></details></div><div class="output">பள்ளி → வகுப்பு → மாணவர் : ஒவ்வொரு கீழ்நிலைக்கும் மேல்நிலையில் Parent உள்ளது.</div>`;
+if(current==="net") html=`<h3>மாணவர் ↔ பாடங்கள்</h3><p>ஒரு மாணவர் பல பாடங்களைத் தேர்வு செய்யலாம்; ஒரு பாடத்தைப் பல மாணவர்கள் தேர்வு செய்யலாம்.</p><div class="cards"><div class="record"><b>அனு</b> கணினி அறிவியல், கணிதம்</div><div class="record"><b>மலர்</b> கணினி அறிவியல், இயற்பியல்</div><div class="record"><b>கவி</b> கணிதம், இயற்பியல்</div><div class="record"><b>நிலா</b> கணினி அறிவியல்</div></div><div class="output" style="margin-top:10px">கணினி அறிவியல் ↔ அனு, மலர், நிலா<br>கணிதம் ↔ அனு, கவி</div>`;
+if(current==="doc") html=`<h3>JSON ஆவணத்தைத் திருத்துக</h3><textarea id="jsonInput" style="width:100%;height:145px;border:1px solid #cbd6e7;border-radius:9px;padding:10px;font:13px monospace">{"id":101,"name":"அனு","class":12,"subjects":["CS","Maths"]}</textarea><div class="toolbar"><button class="action primary" id="parseJson">ஆவணத்தைப் படி</button><button class="action" id="resetJson">மீட்டமை</button></div><div class="output" id="jsonResult">JSON ஆவணத்தை மாற்றி பொத்தானை அழுத்தவும்.</div>`;
+if(current==="key") html=`<h3>Key–Value சேமிப்பு</h3><div class="toolbar"><input id="keyInput" placeholder="Key (எ.கா. student101)"><input id="valueInput" placeholder="Value (எ.கா. Anu)"></div><div class="toolbar"><button class="action primary" id="saveKV">சேமி</button><button class="action" id="getKV">Key மூலம் பெறு</button></div><div class="output" id="kvResult">சேமிக்கப்பட்ட Key–Value இங்கே காட்டப்படும்.</div><p class="muted">மாதிரி சேமிப்பு: இந்தப் பக்கத்தின் நினைவகத்தில் மட்டும் இருக்கும்.</p>`;
+if(current==="graph") html=`<h3>நட்பு தொடர்பு வரைபடம்</h3><div class="graph"><div class="node">அனு</div><span class="arrow">↔</span><div class="node">மலர்</div><span class="arrow">↔</span><div class="node">கவி</div></div><div class="toolbar"><label for="person">நபரைத் தேர்வு செய்க:</label><select id="person"><option>அனு</option><option>மலர்</option><option>கவி</option></select><button class="action primary" id="showFriends">தொடர்பைக் காண்க</button></div><div class="output" id="graphResult">ஒரு நபரைத் தேர்ந்தெடுக்கவும்.</div>`;
+$("#demo").innerHTML=html;
+if(current==="rel") setupRel();
+if(current==="doc") setupDoc();
+if(current==="key") setupKey();
+if(current==="graph") setupGraph();
+}
+let students=[{id:1,name:"அனு",cls:"12"},{id:2,name:"மலர்",cls:"11"},{id:3,name:"கவி",cls:"12"}];
+function setupRel(){const draw=()=>$("#relTable").innerHTML=`<table><tr><th>Roll No (Key)</th><th>பெயர்</th><th>வகுப்பு</th></tr>${students.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.cls}</td></tr>`).join("")}</table>`;draw();
+$("#addStudent").onclick=()=>{let n=$("#studentName").value.trim(),c=$("#studentClass").value.trim();if(!n||!c){$("#relResult").textContent="பெயர் மற்றும் வகுப்பை உள்ளிடவும்.";return}students.push({id:Math.max(...students.map(s=>s.id),0)+1,name:n,cls:c});draw();$("#relResult").textContent=`${n} என்ற பதிவு சேர்க்கப்பட்டது.`;$("#studentName").value="";$("#studentClass").value=""};
+$("#findStudent").onclick=()=>{let q=$("#searchStudent").value.trim();let found=students.filter(s=>s.name.includes(q));$("#relResult").textContent=found.length?found.map(s=>`ID ${s.id}: ${s.name} — ${s.cls}ஆம் வகுப்பு`).join(" | "):"பதிவு கிடைக்கவில்லை."};
+}
+function setupDoc(){let initial='{"id":101,"name":"அனு","class":12,"subjects":["CS","Maths"]}';$("#parseJson").onclick=()=>{try{let o=JSON.parse($("#jsonInput").value);$("#jsonResult").textContent="சரியான JSON ஆவணம் ✓\n"+JSON.stringify(o,null,2)}catch(e){$("#jsonResult").textContent="JSON பிழை: காற்புள்ளி, மேற்கோள் குறி போன்றவற்றைச் சரிபார்க்கவும்."}};$("#resetJson").onclick=()=>{$("#jsonInput").value=initial;$("#jsonResult").textContent="மாதிரி ஆவணம் மீட்டமைக்கப்பட்டது."}}
+let kv={theme:"dark",language:"Tamil",student101:"Anu"};
+function setupKey(){$("#saveKV").onclick=()=>{let k=$("#keyInput").value.trim(),v=$("#valueInput").value.trim();if(!k||!v){$("#kvResult").textContent="Key மற்றும் Value இரண்டையும் உள்ளிடவும்.";return}kv[k]=v;$("#kvResult").textContent=`சேமிக்கப்பட்டது: ${k} → ${v}`};$("#getKV").onclick=()=>{let k=$("#keyInput").value.trim();$("#kvResult").textContent=k in kv?`கிடைத்தது: ${k} → ${kv[k]}`:`இந்த Key இல்லை: ${k}`}}
+function setupGraph(){let friends={அனு:["மலர்"],மலர்:["அனு","கவி"],கவி:["மலர்"]};$("#showFriends").onclick=()=>{let p=$("#person").value;$("#graphResult").textContent=`${p} உடன் நேரடியாக இணைந்தவர்கள்: ${friends[p].join(", ")}`}}
+$("#tabs").onclick=e=>{let b=e.target.closest("button[data-type]");if(b){current=b.dataset.type;render()}};
+const qs=[{q:"தரவை வரிசை மற்றும் நெடுவரிசை வடிவில் சேமிக்கும் வகை எது?",a:["Relational","Graph","Key–Value"],c:0,why:"Relational Database அட்டவணைகளைப் பயன்படுத்துகிறது."},{q:"Parent–Child மர அமைப்பைப் பயன்படுத்துவது எது?",a:["Document","Hierarchical","Network"],c:1,why:"Hierarchical Database படிநிலை மர அமைப்பைக் கொண்டது."},{q:"JSON போன்ற ஆவணங்களாகத் தரவைச் சேமிப்பது எது?",a:["Document","Relational","Key–Value"],c:0,why:"Document Database-ல் ஒவ்வொரு பதிவும் ஆவணமாக இருக்கும்."},{q:"ஒரு Key மூலம் அதற்குரிய Value-ஐப் பெறுவது எது?",a:["Graph","Key–Value","Hierarchical"],c:1,why:"Key–Value தரவுத்தளத்தில் Key தான் தேடல் அடையாளம்."},{q:"Node மற்றும் Edge என்ற கருத்துகளைப் பயன்படுத்துவது எது?",a:["Graph","Relational","Hierarchical"],c:0,why:"Graph Database தொடர்புகளை Node மற்றும் Edge மூலம் காட்டுகிறது."}];
+let qi=0;function quiz(){let q=qs[qi];$("#question").textContent=`${qi+1}. ${q.q}`;$("#answers").innerHTML=q.a.map((a,i)=>`<button class="action" data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("");$("#feedback").textContent="";$("#answers").onclick=e=>{let b=e.target.closest("button[data-i]");if(!b)return;let ok=+b.dataset.i===q.c;$("#feedback").textContent=(ok?"சரியான பதில்! ✓ ":"மீண்டும் முயற்சி செய்யுங்கள். ")+q.why;$("#feedback").style.color=ok?"#147d55":"#b45309"}}
+$("#next").onclick=()=>{qi=(qi+1)%qs.length;quiz()};render();quiz();
+</script>
+</body>
+</html>
