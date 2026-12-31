@@ -5,7 +5,7 @@
 - **நேரலைத் தொகுப்பு (GitHub Pages):** https://tn-teacher-simulators.github.io/database/
 - **ஒருங்கிணைப்பு:** P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri
 - **இந்த Repository-இன் தலைப்பு:** Database (Database Management System)
-- **ஏனைய தலைப்புகள்:** [OOPs](https://github.com/tn-teacher-simulators/oops) · [SQL Lesson 12](https://github.com/tn-teacher-simulators/sql-lesson-12)
+- **ஏனைய தலைப்புகள்:** [OOPs](https://github.com/tn-teacher-simulators/oops) · [SQL Lesson 12](https://github.com/tn-teacher-simulators/sql-lesson-12) · [Python with CSV](https://github.com/tn-teacher-simulators/python-with-csv) · [Python with C++](https://github.com/tn-teacher-simulators/python-with-cpp)
 - **பங்களிப்பு விதிகள்:** [CONTRIBUTING.md](CONTRIBUTING.md) · **மதிப்பீடு & பரிசு:** [EVALUATION.md](EVALUATION.md) · **உரிமம்:** [LICENSE](LICENSE)
 
 ---
