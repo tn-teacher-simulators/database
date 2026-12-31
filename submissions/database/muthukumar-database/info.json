@@ -1,8 +1,9 @@
 {
   "title": "Database ஊடாடும் சிம்முலேட்டர்",
   "subject": "Computer Science",
-  "topic": "databases",
-  "subtopic": "database",
+  "topic": "Database",
+  "subtopic": "Database Types",
+  "related_topics": ["Relational", "Hierarchical", "Network", "Document", "Key-Value", "Graph"],
   "class": "12",
   "teacher_name": "P.MuthuKumar",
   "designation": "PG Assistant / Computer Science Teacher",
@@ -10,6 +11,9 @@
   "district": "Krishnagiri",
   "language": "Tamil",
   "offline_ready": true,
-  "credits": "P.MuthuKumar, GGHSS, Pochampalli, Kri",
-  "summary": "database types என்பதைக் காட்டும் சிம்முலேட்டர்."
+  "original_work": true,
+  "license_agreed": true,
+  "github_username": "pmk2k7",
+  "credits": "P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri",
+  "summary": "Relational, Hierarchical, Network, Document, Key–Value, Graph ஆகிய தரவுத்தள வகைகளை ஊடாடியாக விளக்கிக் காட்டும் சிம்முலேட்டர் (ஒப்பீடு + சிறு வினாடி வினா)."
 }

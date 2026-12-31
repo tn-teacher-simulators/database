@@ -11,6 +11,9 @@
   "district": "மாவட்டம்",
   "language": "Tamil",
   "offline_ready": true,
+  "original_work": true,
+  "license_agreed": true,
+  "github_username": "your-github-username",
   "credits": "",
   "summary": "1NF, 2NF, 3NF நிலைகளில் அட்டவணைகளைப் பிரித்து Functional Dependency மற்றும் Keys தெளிவாகக் காட்டும் சிம்முலேட்டர்."
 }
